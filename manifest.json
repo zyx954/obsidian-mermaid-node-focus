@@ -1,7 +1,7 @@
 {
-  "id": "mermaid-focus",
-  "name": "Mermaid Focus",
-  "version": "0.4.2",
+  "id": "mermaid-node-focus",
+  "name": "Mermaid Node Focus",
+  "version": "0.4.3",
   "minAppVersion": "1.15.0",
   "description": "Focus on a flowchart node: click it to highlight its incoming and outgoing links while the rest fades. Also opens Mermaid diagrams in a zoomable fullscreen viewer and exports them as PNG or SVG.",
   "author": "Marshall",

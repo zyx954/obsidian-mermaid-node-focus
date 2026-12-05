@@ -230,7 +230,7 @@ async function writePngToClipboard(blob, win, loadElectron) {
       clipboard.writeImage(nativeImage.createFromBuffer(Buffer.from(await blob.arrayBuffer())));
       return 'electron';
     } catch (electronErr) {
-      console.error('[mermaid-focus] Clipboard API failed', webErr, 'Electron fallback failed', electronErr);
+      console.error('[mermaid-node-focus] Clipboard API failed', webErr, 'Electron fallback failed', electronErr);
       throw new Error('The clipboard is not available');
     }
   }
@@ -277,7 +277,7 @@ async function saveSvg(obsidianApp, svg, baseName) {
 }
 
 function notifyError(action, err) {
-  console.error('[mermaid-focus]', action, err);
+  console.error('[mermaid-node-focus]', action, err);
   new Notice(`${action}: ${err && err.message ? err.message : err}`);
 }
 
@@ -427,7 +427,7 @@ class MermaidViewerModal extends Modal {
 
 // ---------- Plugin ----------
 
-module.exports = class MermaidFocusPlugin extends obsidian.Plugin {
+module.exports = class MermaidNodeFocusPlugin extends obsidian.Plugin {
   onload() {
     this.lastHost = null;
     const onHover = (e) => this.onHover(e);

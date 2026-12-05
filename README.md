@@ -1,4 +1,4 @@
-# Mermaid Focus
+# Mermaid Node Focus
 
 Focus on one node of a Mermaid flowchart: click it and its direct links light up while the rest of the diagram fades. The plugin also opens rendered diagrams in a fullscreen viewer and exports them.
 
@@ -34,9 +34,9 @@ The viewer toolbar also has **Copy PNG**, **Save PNG…** and **Save SVG…**.
 Several community plugins make Mermaid diagrams easier to view. This comparison is based on their READMEs; check each project for its current features.
 
 - **Node focus is the point here.** Click a node and its incoming links (blue) and outgoing links (orange) are highlighted, with the rest faded. [Mermaid Flow Enhancer](https://github.com/itsnikolay/obsidian-mermaid-flow-enhancer) highlights the ancestors of a hovered or focused node, and [Mermaid Flowchart Navigator](https://github.com/yuyu04/mermaid-flowchart-navigator) highlights the path to an outcome; neither describes a per-node incoming/outgoing split.
-- **Zoom and pan viewers** such as [Zoomdrag](https://github.com/ssentiago/zoomdrag) (any SVG or image) and [Mermaid Viewer](https://github.com/realcoderandom/obsidian-mermaid-viewer) (fullscreen canvas) focus on viewing. Mermaid Focus has a fullscreen viewer too, and adds node focus and PNG/SVG export.
-- **[Mermaid View](https://github.com/weppos/obsidian-mermaid-view)** adds `.mermaid` / `.mmd` file support with a built-in editor; Mermaid Focus works on the diagrams already in your notes and does not add a file type.
-- **[Mermaid Tools](https://github.com/dartungar/obsidian-mermaid)** is a toolbar for inserting Mermaid syntax while writing; Mermaid Focus is for reading a finished diagram.
+- **Zoom and pan viewers** such as [Zoomdrag](https://github.com/ssentiago/zoomdrag) (any SVG or image) and [Mermaid Viewer](https://github.com/realcoderandom/obsidian-mermaid-viewer) (fullscreen canvas) focus on viewing. Mermaid Node Focus has a fullscreen viewer too, and adds node focus and PNG/SVG export.
+- **[Mermaid View](https://github.com/weppos/obsidian-mermaid-view)** adds `.mermaid` / `.mmd` file support with a built-in editor; Mermaid Node Focus works on the diagrams already in your notes and does not add a file type.
+- **[Mermaid Tools](https://github.com/dartungar/obsidian-mermaid)** is a toolbar for inserting Mermaid syntax while writing; Mermaid Node Focus is for reading a finished diagram.
 
 ## Commands
 
@@ -57,9 +57,9 @@ The plugin has no settings and stores no data of its own. Saved images go where 
 
 ## Installation
 
-From Obsidian: **Settings → Community plugins → Browse**, search for "Mermaid Focus".
+From Obsidian: **Settings → Community plugins → Browse**, search for "Mermaid Node Focus".
 
-Manual: download `main.js`, `manifest.json` and `styles.css` from the latest release into `<vault>/.obsidian/plugins/mermaid-focus/`, then enable the plugin.
+Manual: download `main.js`, `manifest.json` and `styles.css` from the latest release into `<vault>/.obsidian/plugins/mermaid-node-focus/`, then enable the plugin.
 
 ## Credits
 
