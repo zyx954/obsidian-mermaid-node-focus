@@ -1,7 +1,7 @@
 'use strict';
 
 const obsidian = require('obsidian');
-const { Plugin, Modal, Notice, MarkdownView, setIcon } = obsidian;
+const { Modal, Notice, MarkdownView, setIcon } = obsidian;
 
 const MIN_ZOOM = 0.05;
 const MAX_ZOOM = 20;
@@ -276,7 +276,7 @@ async function saveSvg(obsidianApp, svg, baseName) {
   if (p) new Notice('Saved SVG: ' + p);
 }
 
-function reportError(action, err) {
+function notifyError(action, err) {
   console.error('[mermaid-focus]', action, err);
   new Notice(`${action}: ${err && err.message ? err.message : err}`);
 }
@@ -316,9 +316,9 @@ class MermaidViewerModal extends Modal {
     btn('scan', 'Fit to window (0 or double-click)', () => this.fit());
     btn('square', 'Actual size, 100% (1)', () => this.actual());
     bar.createDiv({ cls: 'mfocus-sep' });
-    btn('copy', 'Copy PNG', () => copyPng(this.sourceSvg).catch((e) => reportError('Could not copy PNG', e)));
-    btn('image-down', 'Save PNG…', () => savePng(this.app, this.sourceSvg, this.baseName).catch((e) => reportError('Could not save PNG', e)));
-    btn('file-code', 'Save SVG…', () => saveSvg(this.app, this.sourceSvg, this.baseName).catch((e) => reportError('Could not save SVG', e)));
+    btn('copy', 'Copy PNG', () => copyPng(this.sourceSvg).catch((e) => notifyError('Could not copy PNG', e)));
+    btn('image-down', 'Save PNG…', () => savePng(this.app, this.sourceSvg, this.baseName).catch((e) => notifyError('Could not save PNG', e)));
+    btn('file-code', 'Save SVG…', () => saveSvg(this.app, this.sourceSvg, this.baseName).catch((e) => notifyError('Could not save SVG', e)));
     bar.createDiv({ cls: 'mfocus-sep' });
     btn('fullscreen', 'Toggle system fullscreen (F)', () => this.toggleFullscreen());
     bar.createSpan({ cls: 'mfocus-hint', text: 'Click a node to highlight its links · Scroll to zoom · Drag to pan · Double-click to fit · Esc or Cmd/Ctrl+W to close' });
@@ -413,7 +413,7 @@ class MermaidViewerModal extends Modal {
   toggleFullscreen() {
     const doc = this.modalEl.ownerDocument;
     if (doc.fullscreenElement) doc.exitFullscreen();
-    else this.modalEl.requestFullscreen().catch((e) => reportError('Could not enter system fullscreen', e));
+    else this.modalEl.requestFullscreen().catch((e) => notifyError('Could not enter system fullscreen', e));
   }
 
   onClose() {
@@ -427,7 +427,7 @@ class MermaidViewerModal extends Modal {
 
 // ---------- Plugin ----------
 
-module.exports = class MermaidFocusPlugin extends Plugin {
+module.exports = class MermaidFocusPlugin extends obsidian.Plugin {
   onload() {
     this.lastHost = null;
     const onHover = (e) => this.onHover(e);
@@ -442,7 +442,7 @@ module.exports = class MermaidFocusPlugin extends Plugin {
         }
       }, true);
     };
-    listen(document);
+    listen(activeDocument);
     this.registerEvent(this.app.workspace.on('window-open', (win) => listen(win.doc)));
 
     this.addCommand({
@@ -453,12 +453,12 @@ module.exports = class MermaidFocusPlugin extends Plugin {
     this.addCommand({
       id: 'copy-png',
       name: 'Copy diagram as PNG',
-      checkCallback: (checking) => this.runOnTarget(checking, (svg) => copyPng(svg).catch((e) => reportError('Could not copy PNG', e))),
+      checkCallback: (checking) => this.runOnTarget(checking, (svg) => copyPng(svg).catch((e) => notifyError('Could not copy PNG', e))),
     });
     this.addCommand({
       id: 'save-png',
       name: 'Save diagram as PNG…',
-      checkCallback: (checking) => this.runOnTarget(checking, (svg, name) => savePng(this.app, svg, name).catch((e) => reportError('Could not save PNG', e))),
+      checkCallback: (checking) => this.runOnTarget(checking, (svg, name) => savePng(this.app, svg, name).catch((e) => notifyError('Could not save PNG', e))),
     });
   }
 
@@ -530,8 +530,8 @@ module.exports = class MermaidFocusPlugin extends Plugin {
       });
     };
     btn('maximize-2', 'Open in viewer (zoom and pan)', (svg, name) => this.openViewer(svg, name));
-    btn('copy', 'Copy PNG', (svg) => copyPng(svg).catch((e) => reportError('Could not copy PNG', e)));
-    btn('image-down', 'Save PNG…', (svg, name) => savePng(this.app, svg, name).catch((e) => reportError('Could not save PNG', e)));
+    btn('copy', 'Copy PNG', (svg) => copyPng(svg).catch((e) => notifyError('Could not copy PNG', e)));
+    btn('image-down', 'Save PNG…', (svg, name) => savePng(this.app, svg, name).catch((e) => notifyError('Could not save PNG', e)));
   }
 
   openViewer(svg, baseName) {
