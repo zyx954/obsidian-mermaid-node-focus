@@ -2,6 +2,8 @@
 
 Focus on one node of a Mermaid flowchart: click it and its direct links light up while the rest of the diagram fades. The plugin also opens rendered diagrams in a fullscreen viewer and exports them.
 
+![Demo](assets/demo.gif)
+
 - **Node focus**: click a flowchart node to highlight the edges, edge labels and nodes directly connected to it. Outgoing edges turn orange, incoming edges blue, and the rest of the diagram fades.
 - **Hover toolbar**: hovering a diagram shows buttons to open the viewer, copy it as PNG or save it as PNG.
 - **Fullscreen viewer**: zoom (5% to 2000%) around the pointer, drag to pan, fit to window, show at actual size, and switch to system fullscreen. Node highlighting works here too.
