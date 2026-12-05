@@ -1,0 +1,144 @@
+/* In notes: a toolbar appears at the top right when hovering a Mermaid diagram */
+.mfocus-anchor {
+  position: relative;
+}
+.mfocus-toolbar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+}
+.mfocus-anchor:hover > .mfocus-toolbar {
+  opacity: 1;
+}
+/* Live Preview already has an "edit code block" button at the top right; move left to make room */
+.cm-embed-block .mfocus-toolbar {
+  right: 36px;
+}
+/* When a wide diagram is scaled down, Obsidian's built-in zoom buttons take the top right; move to the top left */
+.mfocus-anchor:has(.pele-zoom) > .mfocus-toolbar {
+  left: 4px;
+  right: auto;
+}
+.mfocus-btn {
+  padding: 4px;
+}
+@media print {
+  .mfocus-toolbar {
+    display: none;
+  }
+}
+
+/* Node highlight: related parts stay as they are, the rest fades; outgoing edges orange, incoming edges blue */
+svg.pele-flowchart g.pele-node {
+  cursor: pointer;
+}
+/* Faded parts stay readable: text (nodes, edge labels) fades less than edges; thick colored edges carry the focus */
+svg.mfocus-focus g.pele-node:not(.mfocus-on),
+svg.mfocus-focus g.pele-edge-label:not(.mfocus-on) {
+  opacity: 0.55;
+}
+svg.mfocus-focus g.pele-edge:not(.mfocus-on) {
+  opacity: 0.35;
+}
+svg.mfocus-focus g.pele-node.mfocus-selected > :not(text) {
+  stroke: var(--text-normal) !important;
+  stroke-width: 3px !important;
+}
+svg.mfocus-focus g.pele-edge.mfocus-out > path:not(.pele-marker) {
+  stroke: var(--color-orange) !important;
+  stroke-width: 3px !important;
+}
+svg.mfocus-focus g.pele-edge.mfocus-in > path:not(.pele-marker) {
+  stroke: var(--color-blue) !important;
+  stroke-width: 3px !important;
+}
+svg.mfocus-focus g.pele-edge.mfocus-out > path.pele-marker {
+  fill: var(--color-orange) !important;
+}
+svg.mfocus-focus g.pele-edge.mfocus-in > path.pele-marker {
+  fill: var(--color-blue) !important;
+}
+svg.mfocus-focus g.pele-edge-label.mfocus-out text {
+  fill: var(--color-orange) !important;
+}
+svg.mfocus-focus g.pele-edge-label.mfocus-in text {
+  fill: var(--color-blue) !important;
+}
+
+/* Fullscreen viewer */
+.modal.mfocus-modal {
+  width: 96vw;
+  height: 94vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal.mfocus-modal:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+.mfocus-modal .modal-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mfocus-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 48px 6px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.mfocus-zoom-label {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.mfocus-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 6px;
+  background: var(--background-modifier-border);
+}
+.mfocus-hint {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.mfocus-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background: var(--background-primary);
+}
+.mfocus-stage.is-panning {
+  cursor: grabbing;
+}
+.mfocus-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.mfocus-canvas > svg {
+  display: block;
+}
